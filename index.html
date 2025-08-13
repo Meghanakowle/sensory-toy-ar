@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sensory Toy Detector</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f0f8ff;
+    }
+   
+    #container {
+      width: 640px;
+      margin: 30px auto;
+      position: relative;
+      text-align: center;
+    }
+    #webcam {
+      width: 100%;
+      border-radius: 10px;
+      border: 2px solid #ccc;
+    }
+
+    #threeContainer canvas {
+      width: 400px !important;
+      height: 400px !important;
+      border: 2px solid #333;
+    }
+
+    #infoBox {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 2px 10px #0003;
+      display: none;
+      text-align: left;
+    }
+    #infoBox h2 {
+      margin: 0 0 10px 0;
+    }
+    #arViewer {
+      height: 300px;
+      margin-top: 20px;
+      display: none;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.163.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.163.0/examples/jsm/"
+      }
+    }
+  </script>
+
+</head>
+<body>
+   <h1>Sensory Toy Support</h1>
+  <div id="container">
+    <video id="webcam" autoplay playsinline muted></video>
+   
+    <div id="arViewer">
+    <div id="infoBox">
+      <h2 id="toyName"></h2>
+      <p><b>Uses:</b> <span id="toyUsage"></span></p>
+      <p><b>Facts:</b> <span id="toyFacts"></span></p>
+      <button id="showModelBtn">Show Model</button>
+    </div>
+    <div id="threeContainer"></div>
+  </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
